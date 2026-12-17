@@ -7,8 +7,14 @@
     "name": "Pearch.ai",
     "url": "https://pearch.ai"
   },
-  "homepage": "https://apidocs.pearch.ai/docs/personal-agent",
+  "homepage": "https://pearch.ai",
+  "repository": "https://github.com/Pearch-ai/pearch-claude-plugin",
+  "documentationUrl": "https://apidocs.pearch.ai/docs/personal-agent",
+  "supportUrl": "https://pearch.ai/contacts",
+  "privacyPolicyUrl": "https://pearch.ai/privacy-policy",
+  "termsOfServiceUrl": "https://pearch.ai/tos",
   "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "recruiting",
     "sourcing",
@@ -16,7 +22,5 @@
     "people-search",
     "b2b-leads",
     "sales"
-  ],
-  "privacyPolicyUrl": "https://pearch.ai/privacy-policy",
-  "icon": ".claude-plugin/icon.png"
+  ]
 }
