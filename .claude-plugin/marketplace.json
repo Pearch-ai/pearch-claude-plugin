@@ -1,0 +1,18 @@
+{
+  "name": "pearch",
+  "owner": {
+    "name": "Pearch.ai",
+    "url": "https://pearch.ai"
+  },
+  "metadata": {
+    "description": "Pearch.ai plugins for Claude: people and company research."
+  },
+  "plugins": [
+    {
+      "name": "pearch",
+      "source": "./plugins/pearch",
+      "description": "Source candidates and experts, find B2B companies and leads, and inspect professional profiles with Pearch.ai.",
+      "category": "productivity"
+    }
+  ]
+}

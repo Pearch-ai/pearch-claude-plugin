@@ -1,0 +1,22 @@
+{
+  "name": "pearch",
+  "displayName": "Pearch",
+  "version": "0.1.0",
+  "description": "People and company research with Pearch.ai: source candidates and experts from a job description or plain-language criteria, find B2B companies and leads, inspect professional profiles and reopen saved searches. Research and sourcing only: no outreach is sent and no hiring decisions are made.",
+  "author": {
+    "name": "Pearch.ai",
+    "url": "https://pearch.ai"
+  },
+  "homepage": "https://apidocs.pearch.ai/docs/personal-agent",
+  "license": "MIT",
+  "keywords": [
+    "recruiting",
+    "sourcing",
+    "talent",
+    "people-search",
+    "b2b-leads",
+    "sales"
+  ],
+  "privacyPolicyUrl": "https://pearch.ai/privacy-policy",
+  "icon": ".claude-plugin/icon.png"
+}

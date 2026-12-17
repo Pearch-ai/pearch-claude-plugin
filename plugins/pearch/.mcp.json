@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pearch": {
+      "type": "http",
+      "url": "https://mcp.pearch.ai/mcp"
+    }
+  }
+}
