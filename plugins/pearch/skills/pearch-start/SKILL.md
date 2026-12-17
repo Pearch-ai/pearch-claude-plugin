@@ -19,7 +19,7 @@ Support is a sanitized draft only: say in the user's language that it is prepare
 
 Guide one step at a time, retaining the chosen host, connection and recruiting brief. Infer personal search versus product integration from the request; ask that choice only when unclear. Never claim durable memory beyond available host state.
 
-For personal search, reuse a working connection. OAuth and API keys are alternatives. Claude Code bundles OAuth; API-key users need the documented user-scoped environment header with the plugin server disabled. `/mcp` provides status/sign-in/toggling, not documented API-key entry. Missing tools mean setup is incomplete, not an empty search or account failure.
+For personal search, reuse a working connection. OAuth and API keys are alternatives. Claude Code bundles OAuth; API-key users add their own user-scoped server with an Authorization header and disable the plugin server. `/mcp` provides status/sign-in/toggling, not documented API-key entry. Missing tools mean setup is incomplete, not an empty search or account failure.
 
 Once connected, turn the brief into observable mandatory criteria and preferences and follow the free-calibration rules above. Use `pearch-search` when available. End with explained evidence and gaps, not merely a successful connection.
 

@@ -1,6 +1,6 @@
 # Public source map
 
-Search, pricing, coding-agent, async and key-management references rechecked 2026-11-30; other navigation entries retained from 2026-11-22. These are navigation links, not an embedded product manual. Read the relevant page at the time of use. Without current access, disclose that verification is unavailable. Do not infer a fixed freshness guarantee from this review date.
+These are navigation links, not an embedded product manual. Read the relevant page at the time of use. Without current access, disclose that verification is unavailable. Do not treat this list as a freshness guarantee.
 
 Base: https://apidocs.pearch.ai/docs/
 
@@ -24,4 +24,4 @@ Base: https://apidocs.pearch.ai/docs/
 
 Use advertised MCP schemas for tool parameters even when a public API guide describes additional fields. If a current guide suggests resubmitting after a generic error, first establish whether the earlier request was accepted; an ambiguous transport outcome does not justify duplicate work.
 
-Known drift observed on 2026-11-30: MCP describes Fast as its default while the direct API reference declares Pro and insights enabled; explicit plugin choices avoid that ambiguity. Some coding-agent guidance says there is no dedicated Open to Work filter, while the newer API reference includes open_to_work and sources. Those fields were not advertised by the connected search MCP. Do not tell customers the feature is universally absent or send API-only fields to MCP. Reconcile current contract/entitlement for their integration or escalate the conflict. Prefer current reference behavior over cached prose, but do not assume an undocumented deployed behavior from either.
+MCP and direct API defaults (for example search mode and insights) can differ, so set them explicitly. Some fields exist only in the direct API; never send a field the connected MCP does not advertise, and do not tell users a feature is absent everywhere because the MCP lacks it. Reconcile current contract/entitlement for their integration or escalate the conflict. Prefer current reference behavior over cached prose, but do not assume an undocumented deployed behavior from either.

@@ -10,7 +10,7 @@ Keep these entries:
 
 Rules:
 
-- Reserve the upper estimate of an already approved scope before submitting. If it does not fit in the cap minus spent and reserved credits, stop and ask; do not submit. Example numbers in a ledger illustrate the method, not Pearch prices.
+- Reserve the upper estimate of an already approved scope before submitting. If it does not fit in the cap minus spent and reserved credits, stop and ask; do not submit.
 - Bind the returned thread ID to the operation. If submission times out without an ID, keep the reservation and recover through search history rather than resubmitting.
 - `get_search_status.credits_used` is documented as the whole thread's cumulative charge. Record only the increase over the previous verified total for that thread; repeated observations must not add the charge again. For another page on the same thread, reserve a new operation on the same thread and count only its increment. Never assume the same semantics for a different tool without verification.
 - A completed operation is settled and releases what is left of its reservation. A missing charge is unknown, even on complete or error: keep the reservation and do not substitute zero.

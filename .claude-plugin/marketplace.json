@@ -5,7 +5,7 @@
     "url": "https://pearch.ai"
   },
   "metadata": {
-    "description": "Pearch.ai plugins for Claude: people and company research."
+    "description": "Pearch.ai plugins for Claude: people search for recruiting and sourcing."
   },
   "plugins": [
     {

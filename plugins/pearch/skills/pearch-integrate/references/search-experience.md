@@ -30,7 +30,7 @@ Separate facts normally visible in a profile from screening questions. Salary ac
 
 Do not send table fields a tool does not advertise. Required unsupported controls are a capability gap, not a reason to guess an alias. A free calibration supplies masked candidates and per-criterion evidence from Pearch’s rationale. Label it “Pearch’s assessment” with supported / contradicted / unknown labels; identity and profile links remain masked. Changing a mode, adding explanations or revealing selected profiles may require a new charged operation; disclose that rather than implying the first search covered it.
 
-Do not add `omit_fields` or other evidence trimming to free or paid searches. Use full returned experiences, educations, skills and expertise alongside insights. Do not request compact free responses; richness makes the calibration verifiable. `short_response` does not guarantee size or completeness across credentials. The observed response-size difference was credential-dependent, not caused by disabling insights.
+Do not add `omit_fields` or other evidence trimming to free or paid searches. Use full returned experiences, educations, skills and expertise alongside insights. Do not request compact free responses; richness makes the calibration verifiable. `short_response` does not guarantee size or completeness across credentials.
 
 When the host saves a large result to a file, use host file-read/search tools (Read/Grep or equivalent), never shell commands such as `jq` or `python`. Locate each profile and read its evidence and insights in ranges to extract the card fields. Never paste raw JSON into the answer. If file tools are unavailable, explain the host limitation instead of silently trimming or rerunning the search.
 

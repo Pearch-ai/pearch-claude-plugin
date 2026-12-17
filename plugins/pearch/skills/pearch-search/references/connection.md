@@ -20,18 +20,18 @@ The bundled `.mcp.json` has no headers and uses OAuth. `/mcp` supports status, s
 
 1. Keep the key in your approved secret mechanism. Never print it or paste it into chat or a command.
 2. In `/mcp`, disable the plugin-provided `plugin:pearch:pearch` server while keeping the skills enabled. This toggle is per project: check it in each project. Reuse an existing working key connection if present.
-3. Otherwise, in a separate terminal, add a user-scoped HTTP server named `pearch-key` for `https://mcp.pearch.ai/mcp` with an `Authorization: Bearer <key>` header. Claude Code's MCP configuration can expand an environment variable in that header, so the key itself never appears in the config file; follow the current [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) for the exact syntax.
+3. Otherwise, in a separate terminal, add a user-scoped HTTP server named `pearch-key` for `https://mcp.pearch.ai/mcp` with an `Authorization: Bearer <key>` header, keeping the key out of shared or committed files. Follow the current [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) for the exact syntax.
 
 Restart Claude Code; inspect status in `/mcp` without displaying secrets. Keep only one active Pearch connection. Plugin servers are namespaced, so adding `pearch-key` does not override the bundled server.
 
 Do not use an empty/default credential or add a header to the bundle: that can send an empty Bearer value and break OAuth. Missing configuration is not successful authentication.
 
-Sources checked 2026-12-01: [MCP configuration, scope, environment expansion and disabling servers](https://code.claude.com/docs/en/mcp), [plugin manifest and environment reference](https://code.claude.com/docs/en/plugins-reference). This path is documentation-verified; a live key connection was not tested for this release.
+References: [MCP configuration, scopes and disabling servers](https://code.claude.com/docs/en/mcp), [plugin reference](https://code.claude.com/docs/en/plugins-reference). Recheck them when setting this up.
 
-For local stdio Pearch servers, the key belongs in the server's environment. For product agents, the backend uses its workspace secret; end users need not perform personal OAuth. These are distinct host arrangements using the same tool schemas.
+For product agents, the backend uses its workspace secret; end users need not perform personal OAuth. These are distinct host arrangements using the same tool schemas.
 
 ## Account flags and support
 
 `user.is_oauth` describes the backend account. It is not evidence of the current connection method: an account created through OAuth can also use an API key. Safe `get_user_info` omits credentials by design; their absence is not a sign that authentication failed. Use tool success, the expected account/workspace and safe billing fields to establish readiness. Missing permissions or unknown prices remain unknown.
 
-Official sources checked 2026-12-01: [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Claude Code MCP](https://code.claude.com/docs/en/mcp), [Pearch product-agent MCP](https://apidocs.pearch.ai/docs/product-agent-mcp). Recheck host-specific setup when used; no universal installation compatibility is claimed.
+Official sources: [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Claude Code MCP](https://code.claude.com/docs/en/mcp), [Pearch product-agent MCP](https://apidocs.pearch.ai/docs/product-agent-mcp). Recheck host-specific setup when used; no universal installation compatibility is claimed.

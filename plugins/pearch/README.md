@@ -56,11 +56,11 @@ In Claude Code you can also call them directly, for example
 The bundled connection uses OAuth. To use a Pearch API key in Claude Code
 instead, disable the plugin's `plugin:pearch:pearch` server in `/mcp` and add
 your own user-scoped HTTP server for `https://mcp.pearch.ai/mcp` with an
-`Authorization: Bearer YOUR_API_KEY` header. Claude Code can expand an
-environment variable in that header so the key never sits in a config file;
-see the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp).
-Never paste a key into the chat or into tool arguments. Details are in
-`skills/pearch-start/references/connection.md`.
+`Authorization: Bearer YOUR_API_KEY` header, keeping the key out of shared or
+committed files; see the
+[Claude Code MCP documentation](https://code.claude.com/docs/en/mcp). Never
+paste a key into the chat or into tool arguments. Details are in
+[connection.md](skills/pearch-start/references/connection.md).
 
 ## Data and privacy
 
