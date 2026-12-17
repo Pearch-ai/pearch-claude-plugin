@@ -15,7 +15,7 @@ Inspect the repository/runtime and existing Pearch configuration first, without 
 7. **Implement and verify.** Build request validation, async recovery, result presentation and selected follow-up actions in the existing stack. Test locally before an explicitly scoped live request. Verify the actual files and commands, and report synthetic versus live coverage separately.
 8. **Delivery.** Leave the implemented files, secret setup instructions without values, executed test results, a small runnable example, known limitations and the next operational action. Do not call it done at “key created” or after generating unexecuted sample code.
 
-## Current key-management contract and missing bridge
+## Key-management contract
 
 The public API reference documents:
 

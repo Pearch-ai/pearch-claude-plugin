@@ -17,7 +17,7 @@ For free or paid results with `picture_url`, show the photo in the card as a Mar
 
 Support is a sanitized draft only: say in the user's language that it is prepared for support and not sent. Never claim delivery without a receipt.
 
-Infer the product goal and stack from the request/workspace. Choose direct API for backend requests or MCP for a tool-using agent; do not require personal OAuth for every product end user. Reuse existing ownership, team access and credential setup. No secure key-provisioning bridge is included: if unavailable, give the exact platform/owner handoff without routing a new key through model output.
+Infer the product goal and stack from the request/workspace. Choose direct API for backend requests or MCP for a tool-using agent; do not require personal OAuth for every product end user. Reuse existing ownership, team access and credential setup. This plugin does not create or deliver API keys: if unavailable, give the exact platform/owner handoff without routing a new key through model output.
 
 With authorized editing access, implement one slice in existing patterns: validated brief → backend credentials → submission → durable identifier → pending/completed/error recovery → evidence-aware presentation. Keep the UI view model separate from the wire schema. Recover existing work before resubmitting. Use synthetic responses locally; real paid tests require scoped authorization. Without editing tools, provide the same slice as an explicitly unexecuted brief and sample.
 
