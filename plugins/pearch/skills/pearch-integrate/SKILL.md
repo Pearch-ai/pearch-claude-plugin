@@ -21,7 +21,7 @@ Infer the product goal and stack from the request/workspace. Choose direct API f
 
 With authorized editing access, implement one slice in existing patterns: validated brief → backend credentials → submission → durable identifier → pending/completed/error recovery → evidence-aware presentation. Keep the UI view model separate from the wire schema. Recover existing work before resubmitting. Use synthetic responses locally; real paid tests require scoped authorization. Without editing tools, provide the same slice as an explicitly unexecuted brief and sample.
 
-The bundled [connection check](scripts/connection_check.py) reads `PEARCH_API_KEY` privately. No flags checks presence only; `--check-connection` makes one free account request and prints an allowlisted summary. Use `--expected-workspace` only with a known nonsecret ID. Presence is not authentication; an account check is not a working integration. The helper neither creates keys nor fixes remote response safety.
+No connection-check script ships with this plugin. To verify a backend credential, add a small check to the product's own backend that makes one free account request and logs only an allowlisted summary (account email, workspace ID, credits), never the raw response, which can contain the key. Compare the workspace only with a known nonsecret ID. Presence is not authentication; an account check is not a working integration, and it neither creates keys nor fixes remote response safety.
 
 Use advertised tool fields only; never copy API-only arguments into MCP or invent missing capabilities. Report implemented files and actual verification separately from suggested steps.
 

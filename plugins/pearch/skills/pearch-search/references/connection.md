@@ -18,21 +18,17 @@ Claude's current custom-connector guide documents **Request headers** for fixed 
 
 The bundled `.mcp.json` has no headers and uses OAuth. `/mcp` supports status, sign-in and server toggles; the official docs do not document API-key header entry there.
 
-1. Supply `PEARCH_API_KEY` privately through your approved environment/secret mechanism before starting Claude Code. Never print it or put its value in a command, chat or config file.
+1. Keep the key in your approved secret mechanism. Never print it or paste it into chat or a command.
 2. In `/mcp`, disable the plugin-provided `plugin:pearch:pearch` server while keeping the skills enabled. This toggle is per project: check it in each project. Reuse an existing working key connection if present.
-3. Otherwise, in a separate terminal, add a user-scoped definition with a literal placeholder:
+3. Otherwise, in a separate terminal, add a user-scoped HTTP server named `pearch-key` for `https://mcp.pearch.ai/mcp` with an `Authorization: Bearer <key>` header. Claude Code's MCP configuration can expand an environment variable in that header, so the key itself never appears in the config file; follow the current [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) for the exact syntax.
 
-```sh
-claude mcp add-json --scope user pearch-key '{"type":"http","url":"https://mcp.pearch.ai/mcp","headers":{"Authorization":"Bearer ${PEARCH_API_KEY}"}}'
-```
+Restart Claude Code; inspect status in `/mcp` without displaying secrets. Keep only one active Pearch connection. Plugin servers are namespaced, so adding `pearch-key` does not override the bundled server.
 
-Single quotes prevent shell expansion. Restart Claude Code with that environment; inspect status in `/mcp` without displaying secrets. Keep only one active Pearch connection. Plugin servers are namespaced, so adding `pearch-key` does not override the bundled server.
-
-JSON supports `${VAR}` and `${VAR:-default}` in headers. Do not use an empty/default credential or add a header to the bundle: that can send an empty Bearer value and break OAuth. Missing configuration is not successful authentication.
+Do not use an empty/default credential or add a header to the bundle: that can send an empty Bearer value and break OAuth. Missing configuration is not successful authentication.
 
 Sources checked 2026-12-01: [MCP configuration, scope, environment expansion and disabling servers](https://code.claude.com/docs/en/mcp), [plugin manifest and environment reference](https://code.claude.com/docs/en/plugins-reference). This path is documentation-verified; a live key connection was not tested for this release.
 
-For local stdio Pearch servers, `PEARCH_API_KEY` belongs in the server environment. For product agents, the backend uses its workspace secret; end users need not perform personal OAuth. These are distinct host arrangements using the same tool schemas.
+For local stdio Pearch servers, the key belongs in the server's environment. For product agents, the backend uses its workspace secret; end users need not perform personal OAuth. These are distinct host arrangements using the same tool schemas.
 
 ## Account flags and support
 

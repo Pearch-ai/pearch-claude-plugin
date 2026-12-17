@@ -54,23 +54,14 @@ In Claude Code you can also call them directly, for example
 
 ## Connecting with an API key instead of OAuth
 
-The bundled connection uses OAuth. To use a Pearch API key in Claude Code, keep
-the key in your environment as `PEARCH_API_KEY`, disable the plugin's
-`plugin:pearch:pearch` server in `/mcp`, and add a user-scoped server whose
-header reads the key from the environment:
-
-```sh
-claude mcp add-json --scope user pearch-key '{"type":"http","url":"https://mcp.pearch.ai/mcp","headers":{"Authorization":"Bearer ${PEARCH_API_KEY}"}}'
-```
-
+The bundled connection uses OAuth. To use a Pearch API key in Claude Code
+instead, disable the plugin's `plugin:pearch:pearch` server in `/mcp` and add
+your own user-scoped HTTP server for `https://mcp.pearch.ai/mcp` with an
+`Authorization: Bearer YOUR_API_KEY` header. Claude Code can expand an
+environment variable in that header so the key never sits in a config file;
+see the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp).
 Never paste a key into the chat or into tool arguments. Details are in
 `skills/pearch-start/references/connection.md`.
-
-For developers, `skills/pearch-integrate/scripts/connection_check.py` checks a
-backend's `PEARCH_API_KEY` with one free account request to
-`https://api.pearch.ai/v1/user` and prints only a short safe summary (Python
-3.10+, standard library only). Without `--check-connection` it only checks that
-the variable is set.
 
 ## Data and privacy
 
