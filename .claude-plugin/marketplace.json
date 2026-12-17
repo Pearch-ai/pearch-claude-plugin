@@ -11,7 +11,7 @@
     {
       "name": "pearch",
       "source": "./plugins/pearch",
-      "description": "Source candidates and experts, find B2B companies and leads, and inspect professional profiles with Pearch.ai.",
+      "description": "Get started with Pearch.ai: free calibration search with evidence cards, people search with clear costs, and API/MCP integration for developers.",
       "category": "productivity"
     }
   ]

@@ -1,16 +1,9 @@
 # Pearch for Claude
 
-Pearch brings people and company research into Claude. Describe the people you
-need in plain language or paste a job description, and Claude searches the
-Pearch index, explains how each match fits, finds B2B companies and the right
-people inside them, opens professional profiles and reopens your saved
-searches.
-
-The plugin connects Claude to the hosted Pearch MCP server
-(`https://mcp.pearch.ai/mcp`) and adds skills that teach Claude to run searches
-the way Pearch works best: clear requirements, small first searches, visible
-credit costs, correct waiting for long searches, and contact details only when
-you ask for them.
+Pearch brings people search into Claude. Describe who you need, or paste a job
+description, and Claude runs a Pearch search, shows the evidence behind every
+candidate and keeps credit costs visible. Developers can use the same plugin
+to add Pearch to their own product through the Pearch API or MCP.
 
 Pearch is for research and sourcing. The plugin does not send outreach
 messages and does not make hiring decisions.
@@ -24,55 +17,80 @@ In Claude Code:
 /plugin install pearch@pearch
 ```
 
-## What's inside
+On first use, sign in to Pearch through the OAuth prompt (`/mcp` shows the
+connection status). You need a Pearch account; sign up at
+[pearch.ai](https://pearch.ai).
 
-| Component | What it does |
+## Skills
+
+| Skill | Use it to |
 |---|---|
-| MCP server `pearch` | Six tools: `search_people`, `get_search_status`, `list_searches`, `search_company_leads`, `get_profile`, `get_user_info` |
-| Skill `candidate-sourcing` | Turns a role or job description into a people search, waits for long searches, pages and reopens results |
-| Skill `company-leads` | Finds companies that match a profile and the relevant people inside them |
-| Skill `profile-lookup` | Opens or enriches one person's profile by LinkedIn slug, email or search result |
-| `/pearch:source` | Source candidates from criteria or a job description |
-| `/pearch:leads` | Find companies and leads |
-| `/pearch:credits` | Show your plan and remaining credits (free) |
+| `pearch-start` | Get started: connect your assistant, or choose an API/MCP integration path for your product. Try "Help me start using Pearch". |
+| `pearch-search` | Run or refine a people search, explain the evidence, continue a saved search or recover a pending one without paying twice. |
+| `pearch-integrate` | Add Pearch to a product's backend through the API, or to a product agent through MCP, in the existing stack. |
+| `pearch-help` | Resolve setup, search-quality, async or contact-data questions, or prepare a support draft when the answer is unknown. |
 
-## Requirements
+In Claude Code you can also call them directly, for example
+`/pearch:pearch-search`.
 
-- A Pearch account (sign up at [pearch.ai](https://pearch.ai)).
-- On first use, Claude asks you to sign in to Pearch through OAuth with the
-  Google account of your Pearch user. No API key goes into the plugin or the
-  conversation.
-- Searches and enrichment spend Pearch credits; searches are saved to your
-  Pearch history. `get_search_status`, `list_searches` and `get_user_info` are
-  free. Current prices are in each tool's description and at
-  [pearch.ai/pricing](https://pearch.ai/pricing).
+## How searches work
 
-## Examples
+- **Free calibration first.** The first search (and any search when your
+  credits are zero or unknown) is a free sample of five masked candidates with
+  Pearch's per-criterion assessment, so you can judge relevance before spending
+  credits.
+- **Evidence cards.** Each candidate shows current role and company with start
+  date, total experience, dated quotes from their experience that support your
+  must-have criteria, Pearch's assessment marked supported / contradicted /
+  unknown, the main gap, and the profile photo when one is returned.
+- **Clear costs.** After a useful calibration Claude offers a paid rerun of the
+  same brief to get names and profile links, using your account's pricing. It
+  states the cost before spending and does not reveal contacts or refresh
+  profiles unless you ask.
+- **No duplicate charges.** Long searches are followed by their saved ID
+  instead of being started again. An optional local credit ledger
+  (`skills/pearch-search/scripts/budget.py`, Python, no network) helps track a
+  total budget across several searches.
 
-- "Find 5 backend engineers in Berlin with production Go experience. Show the
-  evidence for each requirement and don't reveal contact details."
-- "Find 3 B2B SaaS companies in London with 50-200 employees and their head of
-  data."
-- "Reopen my last Pearch search and show the profile of the first result."
+## Connecting with an API key instead of OAuth
+
+The bundled connection uses OAuth. To use a Pearch API key in Claude Code, keep
+the key in your environment as `PEARCH_API_KEY`, disable the plugin's
+`plugin:pearch:pearch` server in `/mcp`, and add a user-scoped server whose
+header reads the key from the environment:
+
+```sh
+claude mcp add-json --scope user pearch-key '{"type":"http","url":"https://mcp.pearch.ai/mcp","headers":{"Authorization":"Bearer ${PEARCH_API_KEY}"}}'
+```
+
+Never paste a key into the chat or into tool arguments. Details are in
+`skills/pearch-start/references/connection.md`.
+
+For developers, `skills/pearch-integrate/scripts/connection_check.py` checks a
+backend's `PEARCH_API_KEY` with one free account request to
+`https://api.pearch.ai/v1/user` and prints only a short safe summary (Python
+3.10+, standard library only). Without `--check-connection` it only checks that
+the variable is set.
 
 ## Data and privacy
 
 Search results come from Pearch's index of professional profiles built from
 public web sources and licensed providers. Emails and phone numbers are
-returned only when you request them and your account supports it.
+returned only when you request them and your account supports it. The plugin
+itself stores nothing; searches run on the Pearch service under your account
+and are saved to your search history.
 
 - Privacy Policy: <https://pearch.ai/privacy-policy>
+- Terms of Service: <https://pearch.ai/tos>
 - People listed in Pearch can request removal of their profile and contact
   details at <https://pearch.ai/opt-out>, even if they are not Pearch customers.
-
-The plugin itself stores nothing. Searches run on the Pearch service under
-your account.
 
 ## Support and security
 
 - Documentation: <https://apidocs.pearch.ai/docs/personal-agent>
 - Support: <https://pearch.ai/contacts>
-- MCP server source: <https://github.com/Pearch-ai/mcp_pearch>
+- Support requests prepared by `pearch-help` are drafts for you to send; the
+  plugin does not send them.
 - Report a security issue privately through <https://pearch.ai/contacts>
   rather than in a public issue.
 

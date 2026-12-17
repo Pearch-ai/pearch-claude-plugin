@@ -1,10 +1,10 @@
 # Pearch plugins for Claude
 
 This repository is the Claude plugin marketplace for [Pearch.ai](https://pearch.ai).
-It currently holds one plugin, **pearch**, which brings people and company
-research into Claude: source candidates and experts from a job description or
-plain-language criteria, find B2B companies and the relevant people inside
-them, inspect professional profiles and reopen saved searches.
+It currently holds one plugin, **pearch**, which brings people search into
+Claude: a free calibration search with full evidence cards, paid searches with
+clear credit costs, continuation of saved searches, and a guided path for
+developers who add Pearch to their own product through the API or MCP.
 
 ## Install in Claude Code
 
