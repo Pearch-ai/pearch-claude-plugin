@@ -28,5 +28,5 @@ On criteria drift or conflicting charges, pause spending and prepare a sanitized
 Read references only when needed:
 - [Search](references/search.md): nested fields, recovery or pricing uncertainty.
 - [Search experience](references/search-experience.md): detailed cards, links, time/relationship evidence or billing conflicts.
-- [Budget](references/budget.md) and [helper](scripts/budget.py): cumulative charges.
+- [Budget](references/budget.md): cumulative charges and project budgets.
 - [Connection](references/connection.md): setup; [support](references/support.md): unresolved issues; [trust](references/trust.md): data boundaries; [sources](references/sources.md): product facts; [journey](references/journey.md): interrupted onboarding.

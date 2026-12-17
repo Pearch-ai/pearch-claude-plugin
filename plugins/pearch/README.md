@@ -48,9 +48,8 @@ In Claude Code you can also call them directly, for example
   states the cost before spending and does not reveal contacts or refresh
   profiles unless you ask.
 - **No duplicate charges.** Long searches are followed by their saved ID
-  instead of being started again. An optional local credit ledger
-  (`skills/pearch-search/scripts/budget.py`, Python, no network) helps track a
-  total budget across several searches.
+  instead of being started again, and a total budget across several searches
+  is tracked in the conversation.
 
 ## Connecting with an API key instead of OAuth
 
